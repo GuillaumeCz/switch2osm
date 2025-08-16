@@ -1,0 +1,52 @@
+fr:
+  plugins:
+    - i18n:
+        languages:
+          - # ISO code of your language
+            locale: fr
+            # Name of your languge
+            name: French
+            # Day/Night toggle
+            theme:
+              palette:
+                - toggle:
+                    name: Passer en mode clair
+                - toggle:
+                    name: Passer en mode sombre
+                - toggle:
+                    name: Utiliser les préférences systèmes
+            # Translate copyright statement
+            copyright: © 2013–2025 OpenStreetMap et contributeurs, <a rel="license" href="http://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/2.0/80x15.png" /></a><br />Ce travail est distribué sous la <a rel="license" href="http://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank">Creative Commons Attribution-ShareAlike 2.0 Generic License</a>.
+            nav_translations:
+              # Menu item name for the /index.md
+              Home: Switch2OSM
+              # Menu item name for the /why-switch.md
+              Why: "Pourquoi Switch ?"
+              # Menu item name for the /case-studies.md
+              Cases: Cas d'utilisation
+              # Menu item name for the /the-basics.md
+              Basics: Les Bases
+              # Menu item name for the "Using Tiles" tab
+              Using: Utiliser les tuiles
+              # Menu item name for the side menu
+              Leaflet: Commencer avec Leaflet
+              # Menu item name for the side menu
+              OpenLayers: Commencer avec OpenLayers
+              # Menu item name for the side menu
+              Vector Tiles: La puissance des tuiles vectorielles
+              # Menu item name for the "Serving Tiles" tab
+              Serving: L'hébergement de tuiles
+              # Serving tiles: Manually building a tile server
+              Manually: Construire manuellement un serveur de tuiles
+              # Serving tiles: Using a Docker container
+              Docker: Utiliser un conteneur Docker
+              # Serving tiles: Monitoring using Munin
+              Munin: Superviser en utilisant Munin
+              # Serving tiles: Updating your database as people edit OpenStreetMap
+              Updating: Mettre à jour votre base de données à mesure que les utilisateurs éditent OpenStreetMap
+              # Menu item name for the /other-uses.md
+              Other: Autres usages
+              # Menu item name for the /providers.md
+              Providers: Fournisseurs
+              # Menu item name for the /find-out-more.md
+              More: En savoir plus

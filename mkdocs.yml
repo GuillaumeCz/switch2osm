@@ -119,7 +119,7 @@ nav:
   - More: find-out-more.md
 plugins:
   - search:
-      lang: [en, uk, zh-TW]
+      lang: [en, uk, zh-TW, fr]
   - macros
   - ezlinks
   - glightbox
@@ -237,6 +237,34 @@ plugins:
             Other: 其他用途
             Providers: 提供者
             More: 取得協助
+        - locale: fr
+          name: French
+          theme:
+            palette:
+              - toggle:
+                  name: Passer en mode clair
+              - toggle:
+                  name: Passer en mode sombre
+              - toggle:
+                  name: Utiliser les préférences systèmes
+          copyright: © 2013–2025 OpenStreetMap et contributeurs, <a rel="license" href="http://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/2.0/80x15.png" /></a><br />Ce travail est distribué sous la <a rel="license" href="http://creativecommons.org/licenses/by-sa/2.0/deed.fr" target="_blank">Creative Commons Attribution-ShareAlike 2.0 Generic License</a>.
+          nav_translations:
+            Home: Switch2OSM
+            Why: "Pourquoi Switch ?"
+            Cases: Cas d'utilisation
+            Basics: Les Bases
+            Using: Utiliser les tuiles
+            Leaflet: Commencer avec Leaflet
+            OpenLayers: Commencer avec OpenLayers
+            Vector Tiles: La puissance des tuiles vectorielles
+            Serving: L'hébergement de tuiles
+            Manually: Construire manuellement un serveur de tuiles
+            Docker: Utiliser un conteneur Docker
+            Munin: Superviser en utilisant Munin
+            Updating: Mettre à jour votre base de données à mesure que les utilisateurs éditent OpenStreetMap
+            Other: Autres usages
+            Providers: Fournisseurs
+            More: En savoir plus
         - locale: "null"
           fixed_link: https://github.com/osmfoundation/welcome-mat/#translation
           name: Help to translate

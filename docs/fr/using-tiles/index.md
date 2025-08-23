@@ -1,29 +1,29 @@
 ---
 layout: docs
-title: Using Tiles
-lang: en
+title: Utiliser les tuiles
+lang: fr
 ---
 
 # {{ title }}
 
-You can switch a website to OpenStreetMap in under an hour. Choose a JavaScript API and a tile provider, and you’re ready to go. Then, as your needs increase, you can consider custom tiles, either from a specialist provider or generated yourself.
+Vous pouvez faire passer un site web à OpenStreetMap en moins d'une heure. Choisissez une API JavaScript et un fournisseur de tuile et c'est parti !Votre besoin est particulier ? Vous pouvez générer ou faire générer par un partenaire spécialiste vos propres tuiles.
 
-## Choosing an API/library
+## Le choix de l'API/librairie
 
-Unlike commercial online map providers, OpenStreetMap does not provide an “official” JavaScript library which you are required to use. Rather, you can use any library that meets your needs. The most popular is Leaflet, an open-source library. OpenLayers 3, another well know library, can also be a good fit.
+Contrairement aux fournisseur commerciaux de cartes en ligne, OpenStreetMap n'impose et ne fournit pas pas de librairie JavaScript "officielle". Vous êtes maître quant au choix de la librairie. La plus populaire est Leaflet, une librairie open-source. OpenLayer 3, plus technique, est une bonne pioche aussi.
 
-[Getting started with Leaflet – a light web maps library](/using-tiles/getting-started-with-leaflet.md)
+[Commencer avec Leaflet – une librairie web légère](/using-tiles/getting-started-with-leaflet.md)
 
-[Getting started with Openlayers – a full feature library for web maps](/using-tiles/getting-started-with-openlayers.md)
+[Commencer avec Openlayers – une librairie complète](/using-tiles/getting-started-with-openlayers.md)
 
-## Choosing a tile provider
+## Le choix d'un fournisseur de tuiles
 
-Apart from very limited testing purposes, you should not use the tiles supplied by OpenStreetMap.org itself. OpenStreetMap is a volunteer-run non-profit body and cannot supply tiles for large-scale commercial use. Rather, you should use a third party provider that makes tiles from OSM data, or generate your own.
+Mis à part pour des raisons limitées de tests, vous ne devriez pas utiliser les tuiles provenant de OpenStreetMap.org. OpenStreetMap est un projet communautaire et non lucratif qui n'a pas les moyens de mettre à disposition des tuiles pour de grands projets commerciaux. Vous devriez générer ou faire générer par un partenaire tiers vos propres tuiles à partir des données d'OSM.
 
-### Free providers
+### Les fournisseurs gratuits
 
-You can get a list using the project [Leaflet-provider](http://leaflet-extras.github.io/leaflet-providers/preview/) preview although some of them are not free (require an API key).
+Une liste est mise à disposition par le projet [Leaflet-provider](http://leaflet-extras.github.io/leaflet-providers/preview/), certaines ne sont pas gratuites (necessitent une clé API).
 
-### Paid-for providers
+### Les fournisseurs payants
 
-See [list](/providers.md). Or go on to find out how to generate and serve your own tiles.
+Voir la [liste](/providers.md). Ou apprenez en plus sur les méthodes de génération et d'hébergement de tuiles.

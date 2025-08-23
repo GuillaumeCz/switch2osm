@@ -1,30 +1,30 @@
 ---
 layout: page
-title: Why Switch?
-lang: en
+title: Pourquoi Switch?
+lang: fr
 ---
 
 # {{ title }}
 
-## OpenStreetMap won’t charge you
+## OpenStreetMap ne vous coûtera rien
 
-OpenStreetMap is open data. We won’t charge for it&nbsp;– ever. Our licence says that you can always copy our data for free.
-This data is made into the “map tiles” that you show on your site. You can do this yourself. Or you can find a specialist to do it: some will charge for this, some won’t. But OpenStreetMap itself will never charge you for the data.
+OpenStreetMap ce sont des données libres. Nous ne vous ferons jamais payer quoi que ce soit pour leur utilisation. Ceci est un pilier de notre licence, les données sont à jamais utilisables librement.
+Ces données sont aggregées en 'tuiles cartographiques' qui peuvent être affichées sur votre site. Vous pouvez le faire vous même. Ou collaborer avec un spécialiste pour répondre à vos besoins: certains sont payant, d'autres non. Mais jamais OpenStreetMap ne vous fera payer l'utilisation des données.
 
-## Make the maps suit you
+## Fabriquez des cartes librement
 
-With other map providers, the map looks how the provider wants it to look. You might be able to do a bit of rudimentary recolouring. But it’s still their style of map, not yours.
+Les cartes mises à disposition par les autres fournisseurs sont souvent faiblement configurables et soumises à des licences restrictives. Vous ne possedez pas pleinnement les cartes.
 
-With OpenStreetMap, you’re in control. Turning the data into tiles can be done any way you like. Want to emphasise cycle routes and play down motorways? No problem. (Most other maps don’t even have cycle routes.) Want to label subway stops but ignore bus stops? Easy.
+Avec OpenStreetMap, c'est vous qui avez le contrôle. Vous pouvez générer des tuiles à partir des données de la façon que vous voulez. Vous désirez mettre en évidence les pistes cyclables par rapport aux autoroutes ? Sans problème ! (La majorité des autres cartes ne disposent souvent même pas des pistes cyclables) Besoin d'afficher les noms des stations de métro mais pas celles de bus ? Facile !
 
-## Rich, accurate, up-to-date map data
+## Des données géographiques riches, détaillés et à jour
 
-Most commercial providers just do streets. OpenStreetMap might have “street” in the name, but we do much more. Natural features, bus routes, footpaths and cycleways, administrative boundaries, shops, rivers and canals… you name it.
+La plupart des fournisseurs commerciaux ne répertorient que les routes. OpenStreetMap est composé du mot "street" mais nous proposons bien plus. Caractéristiques naturelles, itinéraires de bus, chemins de randonnée, pistes cyclables, limites administratives, commerces, rivières et canaux... Vous n'avez qu'à choisir !
 
-Commercial providers also only update their data every month, if you’re lucky. New roads and buildings can be missing from their datasets long after they’ve opened. OpenStreetMap data is constantly updated, and you can get those updates every day, every hour or even every minute if you want.
+Les fournisseurs commmerciaux mettent généralement à jour, si vous êtes chanceux, leurs données chaque mois. De nouvelles routes et batiments peuvent être absents de leur jeu de données avant qu'il soit mis à jour. Les données d'OpenStreetMap sont constamment améliorées et vous pouvez y accéder à la minute où elles sont intégrer à la base de données.
 
-All this is contributed by our volunteers (over 1,000,000 signed up so far, and growing every day) – the people who really know about their area. That’s why OpenStreetMap often shows new developments before any commercial provider.
+Ces données sont le fruit des contributions de bénévoles (plus de un milion, en croissance constante) – des personnes qui connaissent réellement leur environement. C'est la raison pour laquelle OpenStreetMap est souvent en avance sur les fournisseurs commerciaux.
 
-## It’s easier than you think
+## Plus facile que ce que vous imaginez
 
-There’s no limit to what you can do with OpenStreetMap. Yet it needn’t take long to get started. You can switch to OSM in under an hour using tools like the easy [Leaflet](http://leafletjs.com/){: target=_blank} and a provider of [free tiles](/providers.md). Read the rest of this site to get started with the possibilities.
+Il n'y a aucune limite à ce que vous pouvez faire avec OpenStreetMap. Pourtant la prise en main est relativement rapide. Vous pouvez passer à OSM en moins d'une heure en utilisant des outils tels que [Leaflet](http://leafletjs.com/){: target=_blank} et [free tiles](/providers.md).

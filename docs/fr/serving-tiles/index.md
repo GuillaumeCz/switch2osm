@@ -1,47 +1,47 @@
 ---
 layout: docs
-title: Serving your own tiles
-lang: en
+title: Héberger vos propres tuiles
+lang: fr
 ---
 
 # {{ title }}
 
-Tiles from a third-party provider are the simplest way to make the switch to OpenStreetMap, and offer clarity of cost. However, if you’d like to take full control of your destiny, you can render and serve your own tiles. This section explains how.
+Utiliser les tuiles d'un partenaire tiers représente la méthode la plus simple, et la plus claire en terme de tarification, pour passer à OpenStreetMapVous pouvez tout autant, si vous souhaitez prendre votre destin en main, choisir de générer et héberger vos propres tuiles. La section ci-dessous explique comment faire.
 
 ![raw osm data](/assets/img/raw-osm-data.webp){ data-title="Raw OSM data" data-description="Raw OpenStreetMap data with the default map paint style in JOSM, retrieved via OSM API for editing. https://www.openstreetmap.org/#map=16/18.0253/-63.0485" } | ![tile server](/assets/img/vector_tiles_pyramid_structure_window.webp){ data-title="Map tiles pyramid" data-description="Each zoom level of the map is cut into small parts called tiles. Usually, the size of one tile is 256×256 pixels." } | ![map usage](/assets/img/map-usage.webp){ data-title="Tiles are served in your website" data-description="The tiles prepared by your tile server are then displayed in the client's web browser or other application." }
 :--:|:--:|:--:
-:simple-openstreetmap: :material-database-import: OpenStreetMap raw data | :material-server: :material-checkerboard-plus: Your own tile server | :fontawesome-solid-users: :octicons-browser-16: Users browsing your website
+:simple-openstreetmap: :material-database-import: Données OpenStreetMap brutes | :material-server: :material-checkerboard-plus: Votre propre serveur fournisseur de tuiles | :fontawesome-solid-users: :octicons-browser-16: Utilisateurs navigant sur votre site web
 
-## Is it for you?
+## En ai-je besoin ?
 
-Both generating and serving tiles incur significant hardware requirements, especially if you need global coverage and regular updates.
+Générer et héberger des tuiles nécessite des configurations materielles particulières, tout particulièrement si vous avez besoin d'une couverture mondiale et des mises à jour fréquentes.
 
-If you are setting up your own tile server, we recommend that you use [Ubuntu Linux](https://ubuntu.com/){: target=_blank} or [Debian](https://www.debian.org/releases/){: target=_blank}.
+Si vous choisissez d'héberger vous mêmes vos tuiles, nous recommandont l'utilisation de [Ubuntu Linux](https://ubuntu.com/){: target=_blank} ou [Debian](https://www.debian.org/releases/){: target=_blank}
 
-## The options
+## Les options
 
-1. Install locally on [Debian 12](manually-building-a-tile-server-debian-12.md), [Ubuntu 24.04](manually-building-a-tile-server-ubuntu-24-04-lts.md), or [Debian 11](manually-building-a-tile-server-debian-11.md).
+1. Installez [Debian 12](manually-building-a-tile-server-debian-12.md), [Ubuntu 24.04](manually-building-a-tile-server-ubuntu-24-04-lts.md), or [Debian 11](manually-building-a-tile-server-debian-11.md) sur votre machine.
 
-2. Use [docker](using-a-docker-container.md).
+2. Utilisez [docker](using-a-docker-container.md).
 
-## System requirements
+## Configurations materielles requises
 
-Serving your own maps is a fairly intensive task. Depending on the size of the area you’re interested in serving and the traffic you expect the system requirements will vary. In general, requirements will range from 10-20GB of storage, 4GB of memory, and a modern dual-core processor for a city-sized region to 1TB of fast storage, 24GB of memory, and a quad-core processor for the entire planet.
+L'hébergement de vos propres cartes est une tache intensive. En fonction de la taille de la zone que vous choisissez de générer ainsi que le traffic attendu, les configurations materielles requises peuvent varier. En général, il faut entre 10 et 20 Go de stockage, 4Go de mémoire et un processeur dual-core moderne pour une zone de la taille d'une ville moyenne. Pour le monde entier, il va falloir 1To de stockage rapide, 24Go de mémoire et un processeur quad-core.
 
-We would recommend that you begin with extracts of OpenStreetMap data – for example, a city, county or small country – rather than spending a week importing the whole world (planet.osm) and then having to restart because of a configuration mistake! You can download extracts from:
+Nous recommandont d'utiliser des extraits de données OpenStreetMap, par exemple une ville, une région ou un petit pays, plutôt que de passer une semaine à importer le monde entier (planet.osm) pour rien car les configurations materielles ne sont pas conformes. Des extraits sont disponibles en téléchargement:
 
-* [Geofabrik](https://download.geofabrik.de/){: target=_blank} (countries and provinces)
-* [Protomaps Extracts](https://protomaps.com/extracts){: target=_blank} (minutely-updated cities and small countries)
+* [Geofabrik](https://download.geofabrik.de/){: target=_blank} (pays et provinces)
+* [Protomaps Extracts](https://protomaps.com/extracts){: target=_blank} (villes et petits pays mis à jour en permanence)
 * [download.openstreetmap.fr](https://download.openstreetmap.fr/){: target=_blank}
 
-## The toolchain
+## Outils
 
-We use a series of tools for generating and serving map tiles.
+Nous utilisons une série d'outils pour la génération et l'hébergement des tuiles.
 
-**Apache** provides the front end server that handles requests from your web browser and passes the request to mod_tile. The Apache web server can also be used to serve static web content like the HTML, JavaScript, or CSS for your map webpage.
+**Apache** met à disposition un serveur front-end qui traiter les requêtes de votre navigateur web et les transmet à mod_tile. Le serveur web Apache peut être utilisé pour héberger des contenus webs statiques comme le HTML, JavaScript ou CSS.
 
-Once Apache handles the request from the web user, it passes the request to mod_tile to deal with. Mod_tile checks if the tile has already been created and is ready for use or whether it needs to be updated due to not being in the cache already. If it is already available and doesn’t need to be rendered, then it immediately sends the tile back to the client. If it does need to be rendered, then it will add it to a “render request” queue, and when it gets to the top of the queue, a tile renderer will render it and send the tile back to the client.
+Une fois que Apache traite les requêtes de l'utilisateur web et les transmet à mod_tile, celui-ci vérifie si la tuile demandée à déjà été générée et est prête à l'emploi ou si il faut la construire. Dans le premier cas, il la renvoie directement au client. Dans le second, il ajoute la requête à une liste de "demandes de génération" qui sera executée par un générateur de tuiles avant d'être renvoyée au client.
 
-We use a tool called **Mapnik** to render tiles. It pulls requests from the work queue as fast as possible, extracts data from various data sources according to the style information, and renders the tile. This tile is passed back to the client and moves on to the next item in the queue.
+Nous utilisons **Mapnik** pour la génération de tuiles. Son rôle est d'analyser la liste de "demandes de génération", d'extraire des données de sources differentes en fonction de la demande, de construire la tuile et d'enfin la renvoyer au client.
 
-For rendering, OpenStreetMap data is stored in a **PostgreSQL** database created by a tool called **osm2pgsql**. These two pieces work together to allow efficient access to the OpenStreetMap geographic data. It is possible to keep the data in the PostgreSQL database up to date using a stream of diff files produced every 60 seconds on the main OpenStreetMap server.
+Pour la génération, les données d'OpenStreetap sont stockées dans une base de données **PostgreSQL** créée avec l'outil **osm2pgsql**. Cela permet un accès efficace aux données géographiques de OpenStreetMap. Il est possible de conserver des données à jour dans une base PostgreSQL en utilisant un flux de fichiers de differences, générés toutes les 60 secondes par le serveur principal d'OpenStreetMap.

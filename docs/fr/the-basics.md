@@ -1,93 +1,95 @@
 ---
 layout: page
-title: The Basics
-lang: en
+title: Les Bases
+lang: fr
 ---
 
 # {{ title }}
 
-## The challenge
+## Le défi
 
-Your current map provider gives you two things:
+Votre fournisseur de carte actuel vous offres deux choses:
 
-* A set of `tiles` (square map images) that are placed together to make the map
-* A JavaScript API, or equivalent library for mobile apps, to view them
+* Une collection de `tiles` (tuiles, "morceaux" de carte sous forme d'image) assemblées ensemble pour construire la carte.
+* Une API JavaScript, ou équivalent pour les applications mobiles, pour les visionner.
 
-To switch to OpenStreetMap, you’ll need to replace both of these.
+Afin de passer à l'utilisation d'OpenStreetMap, vous allez devoir les remplacer.
 
-## The tiles
+## Les tuiles
 
-![Tiles](/assets/img/tiles.webp){ align=left .off-glb }
-The map tiles, images of (usually) 256 x 256 pixels each, are drawn (“rendered”) from a map database.
+![Tuiles](/assets/img/tiles.webp){ align=left .off-glb }
+Les tuiles de carte sont des images de (communément) 256 x 256 pixels qui sont construites ("rendues") à partir d'une base de données géographiques.
 
-If you currently use Google Maps, you’ll be using Google’s map tiles, hosted at google.com. Because the OpenStreetMap Foundation is a non-profit organisation with limited resources, you can’t just slot in the tiles from openstreetmap.org as a replacement (see the [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/){: target=blank}). Instead, you can:
+Si vous utilisez actuellement Google Maps, vous faites usage des tuiles de carte de Google, servies par google.com. Parce qu'OpenStreetMap est une association à but non-lucratif avec des resources limitées, il n'est pas possible de récupérere directement des tuiles de openstreetmap.org 
+(voir les [conditions d'utilisations des tuiles](https://operations.osmfoundation.org/policies/tiles/){: target=blank}). A la place, vous pouvez :
 
-* Generate your own tiles, by downloading the free OSM map database and rendering them;
 
-* Or use a third-party supplier (some of whom charge, some are free)
+* Générer vos propres tuiles, en téléchargeant la base de données libre de OSM et en les construisant vous-même.
 
-The OSM map database is called planet.osm. The full database and regular update files are both available at [planet.openstreetmap.org](http://planet.openstreetmap.org/){: target=blank}.
+* Ou faire appel à une fournisseur de service tiers (certains sont payant, d'autres libres, gratuits)
 
-Rendering your own tiles gives you complete control over their appearance. You can customise the maps to appear any way you like. Alternatively, third-party suppliers have OSM expertise and may have ready-prepared map styles that you can use.
+La base de données de la carte de OSM est appelée planet.osm. Elle est intégralement disponible, ainsi que les fichiers de mise à jour, sur [planet.openstreetmap.org](http://planet.openstreetmap.org/){: target=blank}.
 
-### Raster Tiles or Vector Tiles
+Générer vos propres tuiles vous permet d'en contrôler l'apparence. Vous êtes en mesure de les personnaliser pour quelles apparaissent telles que vous le désirez. De façon alternative, il existe une multitude de services tiers possèdant une expertise en OSM qui fournissent des styles de carte utilisables.
 
-Raster tiles and vector tiles are two distinct approaches to representing and serving map data. Each has its own advantages and use cases. Let's explore the differences between raster tiles and vector tiles to understand their strengths and limitations.
+### Tuiles raster ou vectorielles ?
 
-**Raster Tiles**
+Les tuiles raster et les tuiles vectorielles sont deux approches differentes pour la construction et l'affichage des données d'une carte. Chacuns ont leurs avantages et leurs inconvénients. Explorons les differences entre ces deux méthodes:
 
-Raster tiles are essentially images or pictures of map data. They are pre-rendered at various zoom levels and stored as discrete image files. Here are some key characteristics of raster tiles:
+**Tuiles raster**
 
-* Raster tiles represent map data as a grid of pixels. Each tile is a static image that depicts a portion of the map at a specific zoom level.
-* Raster tiles have a fixed appearance as they are generated with predefined styles. To change the map's visual representation, new tiles need to be rendered, which can be computationally intensive.
-* Raster tiles can have larger file sizes compared to vector tiles because they store pixel-level details for each tile, resulting in higher storage requirements and slower download times.
-* Raster tiles are well-suited for displaying complex cartographic styles, such as topographic maps or satellite imagery, where fine details are important.
-* Raster tiles offer limited interactivity options, primarily limited to basic zooming and panning. Interacting with individual map features or dynamically modifying the map's appearance is challenging.
+Les tuiles raster sont enssentiellement des images ou des photographies de carte. Celles-ci sont générées pour certains niveaux de zoom et sont stockés comme des fichiers images. Voici les caracteristiques clées des tuiles rasters:
 
-**Vector Tiles**
+* Les tuiles raster représentent des données cartographiques sous la forme d'une grille de pixels. Chaque tuile est une image statique qui décrit une portion de la carte à un niveau de zoom particulier.
+* Les tuiles raster ont une apparance fixe, étant donné qu'elles sont générées avec un style prédefinit. Pour en modifier la représentation visuelle, il est necessaire de toutes les re-générer, ce qui peut être gourmand en ressources de calcul.
+* Les fichiers de tuiles raster peuvent être plus lourds que ceux des tuiles vectorielles en raison du fait que ce sont des pixels qui sont stockés.
+* Les tuiles raster sont adaptées pour l'affichage de styles cartographiques complexes, tels que des cartes topographiques ou de l'imagerie satellite, rayant un fin niveau de détails.
+* Les tuiles raster offrent relativement peu de possibilité d'intéractions en dehors du zoom. Les intéractions avec les cartes, comme en modifier l'apparence dynamiquement sont des processus complexes.
 
-Vector tiles, on the other hand, represent map data as a collection of geometric features, such as points, lines, and polygons. Here are the distinguishing features of vector tiles:
+**Tuiles vectorielles**
 
-* Vector tiles store map data as individual geometries and attributes. These geometries can be scaled, rotated, and restyled in real-time, providing more flexibility and customization options.
-* Vector tiles allow for dynamic styling and modification of map features. Styles can be changed on the fly, including colors, line widths, label placements, and other visual properties.
-* Vector tiles are generally smaller compared to raster tiles. Since they store only geometric data and attributes, they require less storage space and result in faster transfer times.
-* Vector tiles require less bandwidth for transfer, since only the necessary map data is sent to the client. This is particularly advantageous for mobile applications or areas with limited internet connectivity.
-* Vector tiles enable rich interactivity and real-time rendering. Users can interact with individual map features, perform dynamic queries, and apply custom styles based on attributes, offering a more interactive and personalized map experience.
+Les tuiles vectorielles représentent les données de la carte sous forme d'une collection d'élements géométriques, tels que des points, lignes et polygones. Voici les caractéristiques des tuiles vectorielles:
 
-### Use Cases
+* Les tuiles vectorielles stockent des formes géométriques et leurs attributs de façon individuelle. Ces formes peuvent être changées d'échelle, pivotées et modifiées en temps réel, ce qui permet une large flexibilité en plus d'importantes possibilitées de personnalisation.
+* Les tuiles vectorielles permettent de modifier dynamiquement l'apparance et les fonctionnalités d'une carte. Le style de chaque forme (couleur, épaisseur des traits, positionnement des étiquettes, ...) peuvent être instantanément édité.
+* Les fichiers de tuiles vectorielles sont généralement plus petits que ceux de tuiles raster étant donné qu'ils ne stockent que des données géométriques et leurs attributs.
+* Les tuiles vectorielles nécessitent moins de bande passante pour être transferées car seules les données necessaires sont transmises au client. Ce qui est un avantage decisif pour les applications mobiles ou l'utilisation dans des zones avec une connectivité limitée à internet.
+* Les tuiles vectorielles permettent une forte interactivitée et des rendus en temps réel. Les utilisateurs peuvent pleinnement intéragir avec les fonctionnalités des cartes, comme faire des requêtes dynamiques ou modifier les apparences, ce qui étend le domaine des possibles.
 
-The choice between raster tiles and vector tiles depends on the specific use case and requirements. Here are some scenarios where each type excels:
+### Cas d'utilisation
 
-**Raster Tiles**
+Le choix entre les tuiles raster ou vectorielles dépend de chaque cas d'utilisation et des contraintes du projet. Voici des scénarios dans lesquels chaque types de tuiles excellent:
 
-* Aesthetically detailed maps, such as topographic maps or satellite imagery.
-* Static maps that don't require real-time interactivity or frequent updates.
-* Cases where map data is relatively stable and doesn't need frequent modifications or styling changes.
+**Tuiles raster**
 
-**Vector Tiles**
+* Des cartes esthétiquement détaillées, telles que des cartes topographiques ou des images satellites.
+* Des cartes statiques, ne nécessitant aucune intéraction ou mise à jour fréquente.
+* Tous les cas d'utilisations dans lesquels les données sont relativement stables et ne sont pas sujet à des mises à jour fréquentes ou des modifications de l'apparence.
 
-* Dynamic maps that require real-time customization and interactivity, such as user-driven styling or filtering.
-* Mobile applications or areas with limited bandwidth or storage capacity.
-* Maps with frequently changing data, where updates need to be reflected in real-time.
+**Tuiles vectorielles**
 
-Both raster tiles and vector tiles have their merits depending on the use case. Raster tiles are suitable for detailed visualization and static map styles, while vector tiles excel in dynamic styling, interactivity, and efficient data transfer. By understanding the differences between these tile types, you can make an informed decision when choosing the most appropriate tile format for your specific mapping needs.
+* Des cartes dynamiques, intéractives et pleinnement personnalisables, adaptés pour des styles définis par des utilisateurs.
+* Adaptés pour être utilisées par des applications mobiles, dans des zones avec une connexion limitée à internet ou de faibles capacités de stockage.j
+* Des cartes avec des données fréquemment mis à jour, où les modifications doivent être visibles en temps réel.
 
-## The API/library
+Chaque solution dispose de ses avantages et incovénients en fonction du cas d'utilisation. Les tuiles raster sont plus adaptés à la visualisation de cartes statiques et detaillées tandis que les vectorielles excellent pour l'utilisation de cartes dynamiques et optimisées. Comprendre les subtilités de chaque approche vous permet de choisir, en connaissance de cause, quel format de tuile est le plus adapté à votre besoin.
 
-There is no single canonical library: you can choose whichever suits your needs best. The two most popular JavaScript libraries for displaying OSM tiles are:
+## L'API/librairie
 
-* OpenLayers – powerful and long-established
+Il n'y a aucune librairie canonique: vous pouvez choisir celle qui vous convient le mieux. Les deux librairies JavaScript les plus populaires pour afficher des données OSM sont:
 
-* Leaflet – lightweight and easy-to-learn
+* OpenLayers – puissant et ayant fait ses preuves
 
-APIs are also available for mobile platforms, such as [Route-Me](https://github.com/route-me/route-me){: target=blank} (iOS) and [osmdroid](https://github.com/osmdroid/osmdroid){: target=blank} (Android).
+* Leaflet – léger et simple d'utilisation
 
-## The licence
+Des API sont par ailleurs disponible pour les plateformes mobiles, telles que [Route-Me](https://github.com/route-me/route-me){: target=blank} (iOs) et [osmdroid](https://github.com/osmdroid/osmdroid){: target=blank} (Android).
 
-Unlike commercial providers’ data, OpenStreetMap is ‘open data’. The map data is available to you free-of-charge, with the freedom to copy and modify. OSM’s licence is the [Open Database Licence](http://opendatacommons.org/licenses/odbl/summary/){: target=blank}.
+## La licence
 
-Your obligations are:
+Contrairement à des fournisseurs de données commerciaux, OpenStreetMap est `open data`. Les données géographiques sont librement accessibles, copiables et modifiables. OSM est sous l'[Open Database Licence](http://opendatacommons.org/licenses/odbl/summary/){: target=blank}.
 
-* Attribution. You must credit OpenStreetMap with the same prominence that would be expected if you were using a commercial provider. See [OSM’s copyright guidelines](http://www.openstreetmap.org/copyright){: target=blank}.
+Vos obligations sont les suivantes:
 
-* Share-Alike. When you use any adapted version of OSM’s map data, or works produced with it, you must also offer that adapted database under the ODbL.
+* L'attribution. Vous devez créditer OpenStreetMap lors de l'utilisation de ses données. Voir les [directives relatives aux droits d'auteur de OSM](http://www.openstreetmap.org/copyright){: target=blank}.
+
+* Share-Alike. Si vous utilisez ou produisez une version adaptée des données de OSM, vous devez l'offrir sous la licence ODbL.

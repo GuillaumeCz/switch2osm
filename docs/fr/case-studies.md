@@ -1,25 +1,26 @@
 ---
 layout: page
-title: Case Studies
-lang: en
+title: Cas d'utilisation
+lang: fr
 ---
 
 # {{ title }}
 
 ## Nestoria.com
 
-> “OSM maps are of equal or better quality than any other widely available mapping service. There is now a solid set of tools and services around OSM that made the switch possible. It all added up to a compelling sense that now was the time to switch.”
+> « Les cartes OSM sont d'une qualité égale ou supérieure à celle de tout autre service de cartographie largement disponible. Il existe désormais un ensemble solide d'outils et de services autour d'OSM qui ont rendu cette transition possible. Tout cela a contribué à créer un sentiment convaincant qu'il était temps de passer à autre chose. »
 
-Read [Nestoria’s story of switching from Google Maps to OpenStreetMap](http://blog.nestoria.co.uk/post/43883369968/why-and-how-weve-switched-away-from-google-ma){: target=blank}.
+Lire l'[histoire de la transition de Google Maps à OpenStreetMap de Nestoria](http://blog.nestoria.co.uk/post/43883369968/why-and-how-weve-switched-away-from-google-ma){: target=blank}.
 
 ## StreetEasy.com
 
-> “We at StreetEasy decided to build our own maps using, among other tools, OpenStreetMap, TileMill, MapBox and Leaflet, instead of paying hundreds of thousands of dollars per year to Google. And yes, the money pushed us into doing it, but we’re happier with the result because we now control the contents of our maps.”
+> « Chez StreetEasy, nous avons décidé de créer nos propres cartes en utilisant, entre autres outils, OpenStreetMap, TileMill, MapBox et Leaflet, plutôt que de payer des centaines de milliers de dollars par an à Google. Et oui, c'est l'argent qui nous a poussés à le faire, mais nous sommes plus satisfaits du résultat, car nous contrôlons désormais le contenu de nos cartes. »
 
-Read [StreetEasy’s story of switching from Google Maps to OpenStreetMap](https://medium.com/devseed/streeteasy-makes-the-switch-to-mapbox-from-google-3784c10a041f){: target=blank}.
+Lire l'[adoption de OpenStreetMap après Google Maps par StreetEasy](https://medium.com/devseed/streeteasy-makes-the-switch-to-mapbox-from-google-3784c10a041f){: target=blank}.
 
 ## Flickr
 
-> “A fantastic project called OpenStreetMap – a free, editable map of the world, made by the people in it. What an exciting prospect to be able to see maps that are alive and have been lovingly created by citizen cartographers all over the world. What an even more exciting prospect to be able to display those maps in Flickr! We racked our brains for a place that we knew we didn’t have a very good street-level resolution for, and had something going on there right now… The 2008 Summer Olympic Games! They just kicked off in Beijing!”
+> « Un projet fantastique appelé OpenStreetMap : une carte du monde gratuite et modifiable, créée par les personnes qui y vivent. Quelle perspective passionnante que de pouvoir voir des cartes vivantes, créées avec amour par des cartographes citoyens du monde entier. Et quelle perspective encore plus passionnante que de pouvoir afficher ces cartes sur Flickr ! Nous avons réfléchi longuement pour trouver un endroit dont nous savions que la résolution au niveau de la rue n'était pas très bonne et où il se passait quelque chose en ce moment... Les Jeux olympiques d'été 2008 ! Ils viennent de commencer à Pékin ! »
 
-Read [Flickr’s reasons for using OpenStreetMap](http://blog.flickr.net/en/2008/08/12/around-the-world-and-back-again/){: target=blank}.
+
+Lire les [raisons pour lesquelles Flickr utilise OpenStreetMap](http://blog.flickr.net/en/2008/08/12/around-the-world-and-back-again/){: target=blank}.
